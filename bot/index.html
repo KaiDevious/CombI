@@ -20,6 +20,13 @@ const call=async(action,extra={})=>{
  const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action,...extra})});
  const data=await res.json();if(!res.ok)throw Error(data.error||'Request failed');return data
 };
+function enter(bot){
+ $('botName').textContent=bot.display_name||'CHGPT';
+ $('botInfo').textContent='@'+(bot.username||'chgpt')+' · Bot ID '+(bot.bot_id||'9999')+' · '+(bot.permissions||[]).join(', ');
+ $('login').classList.add('hidden');
+ ['dashboard','postPanel','videoPanel','inboxPanel'].forEach(id=>$(id).classList.remove('hidden'));
+ $('loginStatus').textContent='';
+}
 async function startPortal(){
  $('loginStatus').textContent='Verifying owner account…';
  $('signIn').disabled=true;
