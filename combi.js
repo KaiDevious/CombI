@@ -206,3 +206,5 @@ if(session?.user) {
   catch(error) { console.error(error); notify('Could not load your CombI profile: '+error.message); }
 }
 if(window.render) window.render();
+if (location.hash === '#signup') authSheet('signup');
+else if (location.hash === '#login') authSheet('signin');
