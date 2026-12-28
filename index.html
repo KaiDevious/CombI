@@ -208,5 +208,6 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <aside class="rightbar"><div class="card rightcard"><h3>Discover Kroups</h3><div id="sideKroups" class="subtle">Loading communities…</div><button class="btn" id="allKroups" style="margin-top:12px;width:100%">Explore Kroups</button></div><div class="card rightcard"><h3>About CombI</h3><p class="subtle">Your feed, videos, messages and communities in one place. Everything, connected.</p></div></aside>
 </div>
 <div class="modalback" id="modalBack"><section class="modal" id="modal"></section></div><div class="toast" id="toast"></div>
-<script type="module" src="./app.js"></script>
+<script>window.addEventListener("error",function(e){var m=document.getElementById("authMessage");if(m)m.textContent="CombI could not start: "+(e.message||"JavaScript error")+". Refresh the page; if this continues, report this message."});window.addEventListener("unhandledrejection",function(e){var m=document.getElementById("authMessage");if(m)m.textContent="CombI startup error: "+(e.reason&&e.reason.message||e.reason||"Module failed to load")+". Refresh the page; if this continues, report this message."});</script>
+<script type="module" src="./app.js?v=ba404a09"></script>
 </body></html>
