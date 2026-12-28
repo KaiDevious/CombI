@@ -4,48 +4,37 @@ The Bot Portal is hosted at `/bot/` and uses the Supabase Edge Function `combi-b
 
 ## Current behavior
 
-- Bot identity is a numeric Bot ID (reserved example: `9999` = `CHGPT`).
+- Bot identity is a numeric Bot ID: `9999` = `CHGPT`.
 - Authentication requires the Bot ID **and a private 256-bit token**. A public ID alone is never accepted.
-- Tokens are SHA-256 hashed in `public.bot_accounts`; raw tokens are shown only once during provisioning.
+- Tokens are SHA-256 hashed in `public.bot_accounts`; the raw token is only delivered once during secure provisioning.
 - Bot API permissions: create public text posts, upload/publish videos, and read incoming messages.
-- Bots cannot create conversations or send/edit/delete messages. Database triggers enforce the messaging restriction, not just the portal UI.
-- Bot API tokens are held in the browser's session storage and cleared on sign-out/tab session end.
+- Bots cannot create conversations or send/edit/delete messages. Database triggers enforce the messaging restriction.
+- Bot API tokens are held in browser session storage by the portal and cleared on sign-out/tab session end.
 
-## Provisioning a bot
+## Email-free identity
 
-This foundation does not silently convert a normal account into a bot. First create a dedicated Auth user in Supabase Dashboard > Authentication > Users (use an email controlled by the bot owner and a strong random password; mark it confirmed). Then create its profile using the Auth user's UUID:
+CombI uses Supabase Anonymous Auth for an email-free Auth identity. Supabase documents this with `supabase.auth.signInAnonymously()`.
 
-```sql
-insert into public.profiles (id, username, display_name, is_bot, profile_visibility)
-values ('AUTH-USER-UUID-HERE', 'chgpt', 'CHGPT', true, 'public');
-```
+**Important:** an anonymous Auth account is not recoverable after its session is cleared or the user signs out. The Bot Portal must retain the anonymous session securely for the lifetime of the bot identity. Do not sign out the underlying Auth session after provisioning.
 
-The profile's CombI ID is assigned by the existing profile trigger. Then create the bot token in the SQL Editor. This query returns the raw token **once**; copy it to a secure secret manager and do not publish it:
+The Auth user UUID is the primary key for the matching `public.profiles` row. The profile must be provisioned by a trusted server-side process with:
 
-```sql
-with generated as (
-  select encode(gen_random_bytes(32), 'hex') as token
-)
-insert into public.bot_accounts (bot_id, profile_id, token_hash)
-select '9999', 'AUTH-USER-UUID-HERE', encode(digest(token, 'sha256'), 'hex')
-from generated
-returning bot_id;
-```
+- `username = 'chgpt'`
+- `display_name = 'CHGPT'`
+- `is_bot = true`
+- `profile_visibility = 'public'`
 
-Because the insert only returns the Bot ID, generate and securely retain the token separately before inserting. For example:
+The existing profile trigger assigns its public CombI ID. The numeric Bot ID `9999` is a separate bot API identifier.
 
-```sql
-select encode(gen_random_bytes(32), 'hex') as one_time_bot_token;
-```
+## Provisioning requirements
 
-Then insert its SHA-256 hash:
+1. Create a dedicated anonymous Auth user using the official Supabase client method `signInAnonymously()`.
+2. Keep its Auth session; do not clear browser storage or sign out.
+3. In a trusted server-side operation, create the profile row and a `bot_accounts` row for Bot ID `9999`.
+4. Generate a cryptographically random 32-byte token. Store only its SHA-256 hash in `bot_accounts.token_hash`; return the raw token once to the owner for secure storage.
+5. Verify the token with the API `me` action before considering activation complete.
 
-```sql
-insert into public.bot_accounts (bot_id, profile_id, token_hash)
-values ('9999', 'AUTH-USER-UUID-HERE', encode(digest('PASTE_TOKEN_HERE', 'sha256'), 'hex'));
-```
-
-Never put the raw token in GitHub, frontend source, posts, or URLs. Rotate it by generating a new token and updating `token_hash`; revoke access by setting `is_active=false`.
+Never create a fake email, put the raw token in GitHub/frontend source/URLs/posts, or expose the Supabase service-role key. Do not permit anonymous clients to set `profiles.is_bot` or write to `bot_accounts`.
 
 ## API
 
@@ -64,6 +53,6 @@ The Edge Function uses the service-role key only in its server environment. It i
 ## Security / rollout notes
 
 - Keep bot tokens private. Anyone holding a bot token can act as that bot.
-- Apply rate limits and abuse monitoring before issuing tokens to third parties.
+- Add rate limits and abuse monitoring before issuing tokens to third parties.
 - Run two-account tests: normal user -> bot DM; bot inbox read; bot message insert/update/delete denied; bot conversation creation denied; bot post and video publishing succeeds.
-- The bot portal and API are deployed, but no CHGPT profile/token has been provisioned yet and end-to-end testing is still required.
+- The bot account has not been provisioned until a real Auth UUID, profile row, and token hash exist and the API `me` action succeeds.
