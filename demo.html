@@ -60,7 +60,7 @@ shade.addEventListener('click',e=>{if(e.target===shade)closeSheet();});
 function toast(msg){const old=document.getElementById('demoToast');if(old)old.remove();const el=document.createElement('div');el.id='demoToast';el.textContent=msg;el.style.cssText='position:absolute;bottom:75px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--phone);padding:10px 14px;border-radius:20px;font-size:10px;z-index:20;white-space:nowrap';document.querySelector('.device').append(el);setTimeout(()=>el.remove(),2200);}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;activeChat=null;render();}));
 document.getElementById('searchBtn').addEventListener('click',()=>{tab='Explore';render();document.getElementById('exploreSearch')?.focus();});
-document.getElementById('signupBtn').addEventListener('click',testSignup);
+document.getElementById('signupBtn').addEventListener('click',()=>window.testSignup?.());
 document.getElementById('notifyBtn').addEventListener('click',()=>openSheet('<h3>Notifications</h3><div class="empty"><b>You’re all caught up ✨</b>When something happens, you’ll see it here.</div><button class="pill" onclick="closeSheet()">Done</button>'));
 render();
 </script>
