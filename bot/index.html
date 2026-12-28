@@ -14,10 +14,9 @@ const SUPABASE_KEY='sb_publishable_rSdN47fH9K6lNVstL-ZKCA_P7vuNknG';
 const API=SUPABASE_URL+'/functions/v1/combi-bot-api';
 const db=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);let creds=null;
-const savedId=sessionStorage.getItem('combi-bot-id'),savedToken=sessionStorage.getItem('combi-bot-token');
-if(savedId&&savedToken){creds={bot_id:savedId,token:savedToken};call('me').then(bot=>{enter(bot);return inbox()}).catch(()=>{creds=null;sessionStorage.removeItem('combi-bot-id');sessionStorage.removeItem('combi-bot-token')})}
-
 const call=async(action,extra={})=>{const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},body:JSON.stringify({...creds,action,...extra})});const data=await res.json();if(!res.ok)throw Error(data.error||'Request failed');return data};
+const savedId=sessionStorage.getItem('combi-bot-id'),savedToken=sessionStorage.getItem('combi-bot-token');
+if(savedId&&savedToken){creds={bot_id:savedId,token:savedToken};call('me').then(bot=>{enter(bot);return inbox()}).catch(error=>{creds=null;sessionStorage.removeItem('combi-bot-id');sessionStorage.removeItem('combi-bot-token');$('loginStatus').textContent='Saved bot sign-in failed: '+error.message})}
 function enter(bot){$('login').classList.add('hidden');['dashboard','postPanel','videoPanel','inboxPanel'].forEach(id=>$(id).classList.remove('hidden'));$('botName').textContent=bot.display_name||bot.username;$('botInfo').textContent='@'+bot.username+' · Bot ID '+bot.bot_id}
 $('signIn').onclick=async()=>{const id=$('botId').value.trim(),token=$('botToken').value.trim();$('loginStatus').textContent='Checking credentials…';$('signIn').disabled=true;try{creds={bot_id:id,token};const bot=await call('me');sessionStorage.setItem('combi-bot-id',id);sessionStorage.setItem('combi-bot-token',token);enter(bot);$('botToken').value='';await inbox()}catch(e){creds=null;$('loginStatus').textContent=e.message}finally{$('signIn').disabled=false}};
 $('signOut').onclick=()=>{creds=null;sessionStorage.removeItem('combi-bot-id');sessionStorage.removeItem('combi-bot-token');['dashboard','postPanel','videoPanel','inboxPanel'].forEach(id=>$(id).classList.add('hidden'));$('login').classList.remove('hidden');$('inbox').innerHTML=''};
