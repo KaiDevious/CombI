@@ -45,8 +45,8 @@ function authSheet(mode='signin') {
     <form id="combiAuthForm">
       ${isSignup ? '<label>Display name</label><input id="authName" maxlength="60" required placeholder="How people see you">' : ''}
       <label>Email</label><input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com">
-      <label>Password</label><input id="authPassword" type="password" minlength="12" autocomplete="${isSignup?'new-password':'current-password'}" required placeholder="At least 12 characters">
-      <p id="authFeedback" style="font-size:11px;color:var(--muted)">${isSignup?'Use a strong password with at least 12 characters.':'Sign in with your CombI account.'}</p>
+      <label>Password</label><input id="authPassword" type="password" minlength="8" autocomplete="${isSignup?'new-password':'current-password'}" required placeholder="At least 8 characters">
+      <p id="authFeedback" style="font-size:11px;color:var(--muted)">${isSignup?'Use a password with at least 8 characters.':'Sign in with your CombI account.'}</p>
       <button class="pill" type="submit">${isSignup?'Create account':'Sign in'}</button>
     </form>
     <p style="font-size:11px;margin-top:15px">${isSignup?'Already registered?':'New to CombI?'} <button class="chip" type="button" id="authSwitch">${isSignup?'Sign in':'Create account'}</button></p>
