@@ -29,7 +29,7 @@ if (absent.length) {
   process.exitCode = 1;
 }
 
-if (!html.includes('src="./app.js"')) {
+if (!/src="\.\/app\.js(?:\?[^\"]*)?"/.test(html)) {
   console.error('index.html does not load app.js');
   process.exitCode = 1;
 }
