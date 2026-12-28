@@ -1,6 +1,6 @@
 # CombI Bot Accounts
 
-The Bot Portal is hosted at `/bot/` and uses the Supabase Edge Function `combi-bot-api`.
+The Bot Portal is hosted at `/bot/` and uses the Supabase Edge Function `combi-bot-api`. Owner-only activation is at `/bot/activate/` and uses the JWT-protected `combi-bot-provision` function.
 
 ## Current behavior
 
