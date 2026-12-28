@@ -9,7 +9,7 @@ const requiredIds = [
   'themeBtn', 'notifyTop', 'globalSearch', 'sideAvatar', 'sideName',
   'sideHandle', 'sideKroups', 'allKroups', 'composeNav'
 ];
-const ids = new Set([...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]));
+const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]));
 const missing = requiredIds.filter(id => !ids.has(id));
 if (missing.length) {
   console.error('Missing required HTML elements:', missing.join(', '));
@@ -20,7 +20,10 @@ const requiredFunctions = [
   'getProfile', 'home', 'explore', 'videos', 'messages', 'kroups',
   'notifications', 'profilePage', 'settings', 'toggleFollow', 'openChat'
 ];
-const absent = requiredFunctions.filter(name => !new RegExp('function\\s+' + name + '\\s*\\(').test(js));
+const absent = requiredFunctions.filter(name =>
+  !js.includes('function ' + name + '(') &&
+  !js.includes('async function ' + name + '(')
+);
 if (absent.length) {
   console.error('Missing app functions:', absent.join(', '));
   process.exitCode = 1;
