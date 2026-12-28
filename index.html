@@ -26,7 +26,7 @@ header{height:78px;display:flex;align-items:center;justify-content:space-between
 <header>
 <a class="brand" href="#top" aria-label="CombI home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7250bf"/><stop offset="1" stop-color="#bd9cf0"/></linearGradient></defs><path d="M31 7A19 19 0 0 0 9 24a19 19 0 0 0 22 17" fill="none" stroke="url(#brandGradient)" stroke-width="8" stroke-linecap="round"/><path d="M35 12A15 15 0 0 1 35 36" fill="none" stroke="#b99be9" stroke-width="5" stroke-linecap="round"/></svg>CombI</a>
 <nav class="nav" aria-label="Main navigation"><a class="active" href="#top">Home</a><a href="#features">Explore</a><a href="#features">Videos</a><a href="#features">Messages</a><a href="#features">Kroups</a></nav>
-<div class="actions"><button class="iconbtn" id="themeBtn" aria-label="Switch to dark theme" title="Change appearance">☾</button><button class="btn" id="loginBtn">Log in</button><a class="btn" href="./demo.html">Try demo</a><button class="btn primary" id="signupBtn">Preview setup</button></div>
+<div class="actions"><button class="iconbtn" id="themeBtn" aria-label="Switch to dark theme" title="Change appearance">☾</button><a class="btn" id="loginBtn" href="./demo.html#login">Log in</a><a class="btn" href="./demo.html">Try demo</a><a class="btn primary" id="signupBtn" href="./demo.html#signup">Create account</a></div>
 </header>
 <main id="top">
 <section class="hero">
@@ -41,7 +41,7 @@ header{height:78px;display:flex;align-items:center;justify-content:space-between
 <article class="feature"><div class="feature-icon">◈</div><h3>Kroups</h3><p>Find your corner of the internet with topic-based spaces and community discussions.</p></article>
 </div></section>
 <section class="section split-section" id="privacy"><div><div class="eyebrow">Your space should feel like yours</div><h2>A calmer kind of connected.</h2><p class="lead" style="font-size:16px">A social platform should give you control over how you show up. CombI is being designed around clear choices, thoughtful defaults and privacy that isn't an afterthought.</p><a href="#start" class="btn" style="display:inline-block;margin-top:15px">Make it yours ↓</a></div><div class="privacy-card"><div class="privacy-row"><div class="privacy-icon">◉</div><div><b>Choose your appearance</b><p>Light, dark or follow your device setting.</p></div></div><div class="privacy-row"><div class="privacy-icon">♧</div><div><b>Personal details stay personal</b><p>Private-by-default profile details and clear sharing choices.</p></div></div><div class="privacy-row"><div class="privacy-icon">⌑</div><div><b>Control your connections</b><p>Friend discovery and contact access should always be optional.</p></div></div><div class="privacy-row"><div class="privacy-icon">✧</div><div><b>Safety by design</b><p>Age-appropriate experiences and transparent community standards.</p></div></div></div></section>
-<section class="cta" id="start"><div class="eyebrow">Your world, in one place</div><h2>Ready to bring it together?</h2><p>Explore the setup preview. Account registration and sign-in are not available yet; try the interactive smartphone demo instead.</p><button class="btn primary" id="bottomStart">Preview setup ↗</button></section>
+<section class="cta" id="start"><div class="eyebrow">Your world, in one place</div><h2>Ready to bring it together?</h2><p>Create your CombI account to start posting and joining communities.</p><a class="btn primary" id="bottomStart" href="./demo.html#signup">Create your account ↗</a></section>
 </main>
 <footer class="footer"><span>CombI · Everything, connected.</span><div class="footer-links"><a href="#features">Discover</a><a href="#privacy">Privacy-first design</a><a href="#top">Back to top ↑</a></div></footer>
 </div>
@@ -67,12 +67,12 @@ const steps=[
 function renderStep(){const s=steps[step];document.getElementById('stepLabel').textContent='WELCOME TO COMBI · '+(step+1)+' OF '+steps.length;document.getElementById('stepTitle').textContent=s.title;document.getElementById('stepDesc').textContent=s.desc;document.getElementById('stepBody').innerHTML=s.body();document.getElementById('progressBar').style.width=((step+1)/steps.length*100)+'%';document.getElementById('nextBtn').textContent=step===steps.length-1?'Finish preview ✓':'Continue →';document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{applyTheme(b.dataset.themeChoice);try{localStorage.setItem('combi-theme',selectedTheme);}catch(e){}renderStep();}));document.querySelectorAll('.interest').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('selected')));}
 function openSetup(){step=0;renderStep();document.getElementById('setup').classList.add('show');document.getElementById('closeSetup').focus();}
 function closeSetup(){document.getElementById('setup').classList.remove('show');}
-['signupBtn','heroStart','bottomStart'].forEach(id=>document.getElementById(id).addEventListener('click',openSetup));
+['signupBtn','bottomStart'].forEach(id=>document.getElementById(id)?.addEventListener('click',e=>{e.preventDefault();location.href='./demo.html#signup';}));
 document.getElementById('closeSetup').addEventListener('click',closeSetup);document.getElementById('skipBtn').addEventListener('click',closeSetup);
 document.getElementById('setup').addEventListener('click',e=>{if(e.target.id==='setup')closeSetup();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSetup();});
-document.getElementById('loginBtn').addEventListener('click',()=>notify('Sign-in will be connected when the account service is ready.'));
-document.getElementById('nextBtn').addEventListener('click',()=>{if(step===1){const birthday=document.getElementById('birthday').value;if(birthday&&new Date(birthday)>new Date()){notify('Please enter a valid birthday.');return;}}if(step<steps.length-1){step++;renderStep();}else{closeSetup();notify('Preview complete. Account creation is not connected yet.');}});
+document.getElementById('loginBtn').addEventListener('click',e=>{e.preventDefault();location.href='./demo.html#login';});
+document.getElementById('nextBtn').addEventListener('click',()=>{if(step===1){const birthday=document.getElementById('birthday').value;if(birthday&&new Date(birthday)>new Date()){notify('Please enter a valid birthday.');return;}}if(step<steps.length-1){step++;renderStep();}else{closeSetup();notify('Setup preview complete. Create your account from the CombI app.');}});
 </script>
 </body>
 </html>
