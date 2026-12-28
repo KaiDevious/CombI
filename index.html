@@ -144,6 +144,32 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 @media(max-width:760px){.top{height:62px;padding:0 14px;gap:10px}.brand{font-size:22px;min-width:0}.logo{width:31px;height:31px}.layout{display:block;padding:13px 10px 100px}.sidebar{padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(20px);box-shadow:0 -8px 30px #20122b0d}.nav{gap:1px}.nav button{min-width:0;flex:1;padding:7px 2px;min-height:54px;font-size:10px;border-radius:11px}.nav button span svg{width:20px;height:20px}.nav button.active{box-shadow:inset 0 -2px var(--accent)}.sidebar>.btn,.sideprofile{display:none}.card{border-radius:17px;margin-bottom:13px}.composer{padding:15px}.post{padding:16px}.postbody{font-size:14px}.postactions{justify-content:space-between;gap:10px}.postactions button{font-size:12px}.sectionhead h1{font-size:23px}.chatlayout{grid-template-columns: minmax(90px,32%) minmax(0,1fr);min-height:520px}.chatbody{min-height:520px}.chatcomposer{padding:8px}.chatcomposer .btn{padding:8px}.video-grid{gap:9px}.video-tile{border-radius:14px}.video-tile .vinfo{padding:10px}.kroup-row{min-height:78px;padding:11px;gap:10px}.kroup-icon{width:49px;height:49px}.kroup-row .btn{padding:7px 9px;font-size:11px}.kroup-hero{padding:17px;gap:13px;flex-wrap:wrap}.kroup-hero-icon{width:56px;height:56px;border-radius:17px}.kroup-title h1{font-size:20px}.kroup-role{margin-left:auto}.authwrap{padding:18px;min-height:calc(100vh - 62px)}.authcard{padding:25px 21px;border-radius:22px}.authcard h1{font-size:26px}.settingrow{padding:15px}.modal{padding:21px}}
 @media(max-width:390px){.brand{font-size:20px}.topright{gap:5px}.iconbtn{width:34px;height:34px}.video-grid{grid-template-columns:1fr}.chatlayout{grid-template-columns:88px minmax(0,1fr)}.kroup-row .grow small{max-width:120px}}
 
+
+/* COSMIC INTERFACE — shared atmosphere across every CombI surface */
+:root{--bg:#eeeffa;--panel:#fbfbff;--panel2:#e8eafa;--text:#252743;--muted:#777b9c;--line:#dfe2f2;--accent:#6956c8;--accent2:#8c9cf0;--soft:#e8e9fb;--shadow:0 14px 42px rgba(42,42,103,.09);--shadow-hover:0 22px 58px rgba(42,42,103,.16)}
+[data-theme=dark]{--bg:#090b1b;--panel:#11152b;--panel2:#171d38;--text:#f1f3ff;--muted:#9da7cb;--line:#293052;--accent:#a99aff;--accent2:#71c9f4;--soft:#222447;--shadow:0 16px 48px rgba(0,0,0,.28);--shadow-hover:0 22px 60px rgba(0,0,0,.4)}
+body{background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,#9d8cff 20%,transparent),transparent 36%),radial-gradient(ellipse at 88% 8%,color-mix(in srgb,#68c8f4 15%,transparent),transparent 32%),radial-gradient(ellipse at 50% 100%,color-mix(in srgb,#9d8cff 10%,transparent),transparent 45%),var(--bg)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.48;background-image:radial-gradient(1px 1px at 8% 14%,var(--accent),transparent 100%),radial-gradient(1px 1px at 23% 72%,var(--accent2),transparent 100%),radial-gradient(1.5px 1.5px at 41% 26%,var(--accent),transparent 100%),radial-gradient(1px 1px at 63% 82%,var(--accent2),transparent 100%),radial-gradient(1px 1px at 79% 18%,var(--accent),transparent 100%),radial-gradient(1.5px 1.5px at 92% 57%,var(--accent2),transparent 100%);background-size:440px 360px}
+.top{background:color-mix(in srgb,var(--panel) 78%,transparent);backdrop-filter:blur(24px);border-bottom-color:color-mix(in srgb,var(--accent) 18%,var(--line));box-shadow:0 10px 34px rgba(31,34,88,.07)}
+.logo{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--accent) 42%,transparent))}
+.search{background:color-mix(in srgb,var(--panel2) 72%,transparent);border:1px solid color-mix(in srgb,var(--accent) 13%,var(--line))}
+.nav button.active{background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 17%,var(--panel)),color-mix(in srgb,var(--accent2) 12%,var(--panel)));box-shadow:inset 3px 0 var(--accent),0 5px 18px color-mix(in srgb,var(--accent) 10%,transparent)}
+.card,.authcard,.modal{background:color-mix(in srgb,var(--panel) 91%,transparent);backdrop-filter:blur(18px);border-color:color-mix(in srgb,var(--accent) 12%,var(--line));box-shadow:var(--shadow)}
+.card:hover{box-shadow:var(--shadow-hover);border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
+.btn.primary{background:linear-gradient(115deg,var(--accent),color-mix(in srgb,var(--accent) 58%,var(--accent2)));border-color:transparent;box-shadow:0 7px 22px color-mix(in srgb,var(--accent) 25%,transparent)}
+.avatar{background:linear-gradient(135deg,#9a8cf0,#5ab9e8);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,var(--panel))}
+.post:hover{background:color-mix(in srgb,var(--accent) 4%,var(--panel))}
+.kroup-icon,.notification-icon,.kroup-hero-icon{background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 16%,var(--panel)),color-mix(in srgb,var(--accent2) 17%,var(--panel)));color:var(--accent)}
+.kroup-hero{background:radial-gradient(ellipse at 90% 10%,color-mix(in srgb,var(--accent2) 20%,transparent),transparent 50%),linear-gradient(120deg,var(--panel),var(--panel2))}
+.chatlist{background:color-mix(in srgb,var(--panel2) 72%,transparent)}
+.bubble:not(.mine){border:1px solid color-mix(in srgb,var(--accent) 10%,var(--line))}
+.bubble.mine{background:linear-gradient(120deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--accent2)))}
+.video-tile video{background:radial-gradient(ellipse at 50% 30%,#27305b,#090b1b)}
+.authwrap{background:radial-gradient(ellipse at 50% 22%,color-mix(in srgb,var(--accent2) 18%,transparent),transparent 58%)}
+.official-tag{background:color-mix(in srgb,var(--accent) 13%,var(--panel));color:var(--accent)}
+.toast{box-shadow:0 12px 35px #0003}
+@media(prefers-reduced-motion:no-preference){.card,.btn,.iconbtn,.nav button,.video-tile{transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}.logo{animation:cosmicGlow 5s ease-in-out infinite alternate}@keyframes cosmicGlow{from{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 28%,transparent))}to{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--accent2) 55%,transparent))}}}
+
 </style>
 </head>
 <body>
