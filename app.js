@@ -13,7 +13,7 @@ async function getProfile(u){
  profileLoad=(async()=>{const {data,error}=await db.from('profiles').select('*').eq('id',u.id).maybeSingle();if(error)throw error;if(data){profile=data;return}
  const base=(u.user_metadata?.display_name||u.email?.split('@')[0]||'member').toLowerCase().replace(/[^a-z0-9_]/g,'_').replace(/_+/g,'_').slice(0,15);
  const username=(base.length>=3?base:'user')+'_'+u.id.replace(/-/g,'').slice(0,6);
- const {data:created,error:e}=await db.from('profiles').insert({id:u.id,username,display_name:(u.user_metadata?.display_name||base||'CombI member').slice(0,60)}).select().single();if(e)throw e;profile=created;
+ const {error:e}=await db.from('profiles').upsert({id:u.id,username,display_name:(u.user_metadata?.display_name||base||'CombI member').slice(0,60)},{onConflict:'id',ignoreDuplicates:true});if(e)throw e;const {data:created,error:readError}=await db.from('profiles').select('*').eq('id',u.id).single();if(readError)throw readError;profile=created;
  })();
  try{await profileLoad}finally{profileLoad=null}
 }
