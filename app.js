@@ -7,11 +7,15 @@ const initials=s=>(s||'C').trim().slice(0,1).toUpperCase();
 const avatar=(name,url)=>url?'<img class="avatar" src="'+esc(url)+'" alt="">':'<div class="avatar">'+esc(initials(name))+'</div>';
 const time=s=>new Date(s).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 function setAuth(mode){authMode=mode;$('#authSubmit').textContent=mode==='signup'?'Create account':'Sign in';$('#authToggle').textContent=mode==='signup'?'Already have an account? Sign in':'Create an account';$('#nameWrap').style.display=mode==='signup'?'block':'none';$('#password').autocomplete=mode==='signup'?'new-password':'current-password';$('#authMessage').textContent=mode==='signup'?'Use at least 8 characters.':'';}
+let profileLoad=null;
 async function getProfile(u){
- const {data,error}=await db.from('profiles').select('*').eq('id',u.id).maybeSingle();if(error)throw error;if(data){profile=data;return}
+ if(profileLoad)return profileLoad;
+ profileLoad=(async()=>{const {data,error}=await db.from('profiles').select('*').eq('id',u.id).maybeSingle();if(error)throw error;if(data){profile=data;return}
  const base=(u.user_metadata?.display_name||u.email?.split('@')[0]||'member').toLowerCase().replace(/[^a-z0-9_]/g,'_').replace(/_+/g,'_').slice(0,15);
  const username=(base.length>=3?base:'user')+'_'+u.id.replace(/-/g,'').slice(0,6);
  const {data:created,error:e}=await db.from('profiles').insert({id:u.id,username,display_name:(u.user_metadata?.display_name||base||'CombI member').slice(0,60)}).select().single();if(e)throw e;profile=created;
+ })();
+ try{await profileLoad}finally{profileLoad=null}
 }
 function showApp(){if(!user)return;$('#authView').style.display='none';$('#app').style.display='grid';$('#topAuth').style.display='none';$('#topAvatar').style.display='grid';$('#topAvatar').textContent=initials(profile?.display_name);$('#sideAvatar').textContent=initials(profile?.display_name);$('#sideName').textContent=profile?.display_name||'CombI member';$('#sideHandle').textContent='@'+(profile?.username||'member');navigate(page);}
 function showAuth(){user=null;profile=null;$('#app').style.display='none';$('#authView').style.display='grid';$('#topAuth').style.display='block';$('#topAvatar').style.display='none';}
