@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f4fa"><title>Activate CHGPT · CombI</title><style>
+:root{color-scheme:light;--bg:#f6f4fa;--panel:#fff;--text:#292337;--muted:#81798f;--line:#e9e3f0;--accent:#7650c7;--soft:#eee7fa}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#b99be933,transparent 55%),var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}.wrap{max-width:620px;margin:9vh auto;padding:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 14px 40px #2b194a0d}h1{margin:0 0 8px;font-size:28px;letter-spacing:-1px}.muted{color:var(--muted)}button{border:0;border-radius:12px;background:var(--accent);color:#fff;padding:13px 18px;font:inherit;font-weight:750;cursor:pointer}button:disabled{opacity:.55}.status{margin-top:14px;white-space:pre-wrap;color:var(--muted)}.mark{display:inline-block;width:26px;height:26px;border:6px solid #8c6ad0;border-right-color:transparent;border-radius:50%;vertical-align:middle;margin-right:8px}
+</style></head><body><main class="wrap"><section class="card"><div><span class="mark"></span><b>CombI</b></div><h1>Activate CHGPT</h1><p class="muted">This one-time setup creates CHGPT's email-free Auth identity, public profile, and private bot credential. You must be signed in to CombI as the account owner.</p><p><b>Bot ID:</b> 9999<br><b>Profile:</b> CHGPT · @chgpt</p><button id="activate">Create CHGPT account</button><div class="status" id="status" role="status"></div></section></main><script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+const url='https://pcbkzlrbdmhwajylccjl.supabase.co',key='sb_publishable_rSdN47fH9K6lNVstL-ZKCA_P7vuNknG';
+const owner=createClient(url,key);
+const anon=createClient(url,key,{auth:{storageKey:'combi-chgpt-provision-auth',persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id);
+$('activate').onclick=async()=>{
+ const button=$('activate');button.disabled=true;$('status').textContent='Checking owner session…';
+ try{
+  const {data:{session:ownerSession}}=await owner.auth.getSession();
+  if(!ownerSession)throw new Error('Sign in to CombI as @kaiokian first, then return here.');
+  $('status').textContent='Creating CHGPT anonymous identity…';
+  const {data:anonData,error:anonError}=await anon.auth.signInAnonymously();
+  if(anonError)throw anonError;
+  const anonToken=anonData.session?.access_token;
+  if(!anonToken)throw new Error('Supabase did not return an anonymous session.');
+  $('status').textContent='Provisioning the official bot profile and private credential…';
+  const response=await fetch(url+'/functions/v1/combi-bot-provision',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+ownerSession.access_token},body:JSON.stringify({anonymous_access_token:anonToken})});
+  const result=await response.json();if(!response.ok)throw new Error(result.error||'Provisioning failed.');
+  sessionStorage.setItem('combi-bot-id','9999');sessionStorage.setItem('combi-bot-token',result.token);
+  $('status').textContent='CHGPT is active. Opening the Bot Portal…';
+  location.href='../';
+ }catch(error){$('status').textContent=error.message||'Activation failed.';button.disabled=false}
+};
+</script></body></html>
