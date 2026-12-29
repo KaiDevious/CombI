@@ -3,7 +3,8 @@ let rememberMe=localStorage.getItem('combi-remember-me')!=='false';
 const authStorage={getItem:async key=>(rememberMe?localStorage:sessionStorage).getItem(key),setItem:async(key,value)=>(rememberMe?localStorage:sessionStorage).setItem(key,value),removeItem:async key=>{localStorage.removeItem(key);sessionStorage.removeItem(key)}};
 const db=createClient('https://pcbkzlrbdmhwajylccjl.supabase.co','sb_publishable_rSdN47fH9K6lNVstL-ZKCA_P7vuNknG',{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let user=null,profile=null,page='Home',authMode='signin',activeConversation=null,chatTimer=null;
+let user=null,profile=null,page='Home',authMode='signin',activeConversation=null,chatTimer=null,isOwner=false;
+const devFlags=JSON.parse(localStorage.getItem('combi-dev-flags')||'{}');
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)};
 const initials=s=>(s||'C').trim().slice(0,1).toUpperCase();
 const avatar=(name,url)=>url?'<img class="avatar" src="'+esc(url)+'" alt="">':'<div class="avatar">'+esc(initials(name))+'</div>';
@@ -20,6 +21,9 @@ async function getProfile(u){
  const {error:e}=await db.from('profiles').upsert({id:u.id,username,display_name:(u.user_metadata?.display_name||base||'CombI member').slice(0,60)},{onConflict:'id',ignoreDuplicates:true});if(e)throw e;const {data:created,error:readError}=await db.from('profiles').select('*').eq('id',u.id).single();if(readError)throw readError;profile=created;
  })();
  try{await profileLoad}finally{profileLoad=null}
+ const {data:role,error:roleError}=await db.from('platform_roles').select('role').eq('user_id',u.id).maybeSingle();
+ isOwner=!roleError&&role?.role==='owner';
+ if(roleError)console.warn('Platform role lookup:',roleError.message);
 }
 function showApp(){if(!user)return;$('#authView').style.display='none';$('#app').style.display='grid';$('#topAuth').style.display='none';$('#topAvatar').style.display='grid';$('#topAvatar').textContent=initials(profile?.display_name);$('#sideAvatar').textContent=initials(profile?.display_name);$('#sideName').textContent=profile?.display_name||'CombI member';$('#sideHandle').textContent='@'+(profile?.username||'member');const requestedKroup=new URLSearchParams(location.search).get('kroup');if(requestedKroup){page='Kroups';db.from('kroups').select('id').eq('slug',requestedKroup).maybeSingle().then(({data,error})=>{if(error||!data){toast('That Kroup could not be found.');kroups();return}kroupDetail(data.id)})}else if(new URLSearchParams(location.search).get('short')){page='Shorts';navigate('Shorts')}else if(new URLSearchParams(location.search).get('post')){page='Home';navigate('Home')}else navigate(page);}
 function showAuth(){user=null;profile=null;$('#app').style.display='none';$('#authView').style.display='grid';$('#topAuth').style.display='block';$('#topAvatar').style.display='none';}
