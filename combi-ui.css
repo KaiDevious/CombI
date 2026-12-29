@@ -153,3 +153,25 @@ body{background:radial-gradient(ellipse at 50% -18%,color-mix(in srgb,var(--acce
  .rightbar{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+
+
+/* Interaction system: consistent states, accessible focus, and motion restraint. */
+:root{--control-ring:color-mix(in srgb,var(--accent) 24%,transparent)}
+button,.btn,.iconbtn{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:not(:disabled),.btn:not(:disabled){cursor:pointer}
+button:disabled,.btn:disabled{cursor:not-allowed;opacity:.58;filter:saturate(.65)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--control-ring)!important;outline-offset:3px!important}
+.btn,.iconbtn,.followbtn,.postactions button,.nav button{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease}
+.btn:not(:disabled):active,.iconbtn:not(:disabled):active,.followbtn:not(:disabled):active{transform:scale(.975)}
+.combi-pressed{filter:brightness(.97)}
+input,textarea,select{accent-color:var(--accent)}
+.field:focus{box-shadow:0 0 0 4px var(--control-ring)}
+.modalback.show .modal{animation:combi-dialog-in .18s ease-out both}
+@keyframes combi-dialog-in{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.toast{max-width:min(92vw,560px);text-align:center;box-shadow:0 10px 35px #0002}
+#main{min-width:0}
+#main img,#main video{max-width:100%}
+#main button:focus-visible{position:relative;z-index:1}
+@media(hover:hover){.postactions button:hover,.followbtn:hover{background:var(--soft);border-radius:9px}.rowitem:hover{transition:background .16s ease}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:760px){button,.btn,.iconbtn{min-height:40px}.postactions button{min-height:42px}.nav button{min-height:48px}}
