@@ -25,5 +25,7 @@ jobs:
         run: node --input-type=module --check < combi-plus.js
       - name: Check Trust & Safety module syntax
         run: node --input-type=module --check < trust-safety.js
+      - name: Check Calling module syntax
+        run: node --input-type=module --check < calls.js
       - name: Run app smoke checks
         run: node scripts/smoke-check.mjs
