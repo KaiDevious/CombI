@@ -106,3 +106,8 @@ begin
 end $$;
 revoke all on function public.combi_shop_purchase(text),public.combi_shop_equip(text) from public,anon;
 grant execute on function public.combi_shop_purchase(text),public.combi_shop_equip(text) to authenticated;
+
+-- Public profiles may display equipped cosmetics; un-equipped inventory stays private.
+drop policy if exists "Read own shop inventory" on public.combi_shop_inventory;
+create policy "Read own and publicly equipped cosmetics" on public.combi_shop_inventory
+for select to authenticated using ((select auth.uid())=user_id or equipped=true);
