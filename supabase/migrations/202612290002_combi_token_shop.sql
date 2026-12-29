@@ -2,7 +2,7 @@
 create table if not exists public.combi_token_ledger (
  id uuid primary key default gen_random_uuid(),
  user_id uuid not null references auth.users(id) on delete cascade,
- amount integer not null check (amount > 0),
+ amount integer not null check (amount <> 0),
  reason text not null,
  event_key text not null unique,
  created_at timestamptz not null default now()
@@ -61,7 +61,7 @@ begin
  elsif tg_table_name='follows' then uid:=new.follower_id; points:=2; key:='follow:'||new.follower_id||':'||new.following_id;
  else return new; end if;
  if uid is null then return new; end if;
- select coalesce(sum(amount),0) into today_total from public.combi_token_ledger where user_id=uid and created_at>=date_trunc('day',now());
+ select coalesce(sum(amount),0) into today_total from public.combi_token_ledger where user_id=uid and amount>0 and created_at>=date_trunc('day',now());
  if today_total>=100 then return new; end if;
  points:=least(points,100-today_total);
  insert into public.combi_token_ledger(user_id,amount,reason,event_key)
