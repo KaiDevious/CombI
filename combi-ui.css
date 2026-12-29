@@ -1,0 +1,106 @@
+/* CombI social UI refresh — 2026 */
+:root{
+ --bg:#f5f6fa;--panel:#fff;--panel2:#f0edf7;--text:#242334;--muted:#77788b;
+ --line:#e7e7ef;--accent:#7650c7;--accent2:#a88ae4;--soft:#f0eafd;
+ --shadow:0 2px 14px rgba(28,24,45,.045);--shadow-hover:0 9px 28px rgba(28,24,45,.09);
+}
+[data-theme=dark]{--bg:#111018;--panel:#1b1923;--panel2:#252231;--text:#f5f3fb;--muted:#aaa5b7;--line:#302d3a;--soft:#302641;--shadow:0 2px 18px #0003;--shadow-hover:0 10px 30px #0005}
+body{background:var(--bg);letter-spacing:-.01em}
+.top{height:68px;padding-inline:max(28px,calc((100vw - 1480px)/2));gap:28px;border-bottom:1px solid var(--line);box-shadow:0 2px 14px #21183208}
+.brand{min-width:220px;font-size:25px;font-weight:900;letter-spacing:-1.5px}
+.logo{width:36px;height:36px}
+.search{height:43px;border:1px solid transparent;border-radius:999px;background:var(--panel2);padding-inline:16px;transition:.18s}
+.search:focus-within{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--panel);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent)}
+.topright{gap:9px}
+.iconbtn{border:0;background:var(--panel2);border-radius:50%;width:42px;height:42px}
+.iconbtn:hover{background:var(--soft);transform:translateY(-1px)}
+.layout{max-width:1480px;grid-template-columns:228px minmax(0,680px) 300px;gap:28px;padding:26px 28px 60px;align-items:start}
+.sidebar,.rightbar{top:88px;max-height:calc(100vh - 108px);overflow-y:auto;scrollbar-width:thin}
+.nav{gap:5px}
+.nav button{min-height:47px;padding:11px 15px;border-radius:999px;font-size:15px;font-weight:680;color:var(--text);gap:15px}
+.nav button span{width:25px;height:25px}
+.nav button span svg{width:22px;height:22px}
+.nav button.active{background:var(--soft);color:var(--accent);font-weight:800}
+.nav button:hover{background:var(--panel2);color:var(--accent)}
+.sidebar>.btn{height:48px;border-radius:999px;font-size:15px;box-shadow:0 5px 16px color-mix(in srgb,var(--accent) 22%,transparent)}
+.sideprofile{border-radius:16px;padding:12px;margin-top:22px;background:var(--panel);border:1px solid var(--line)}
+.sideprofile:hover{background:var(--panel2)}
+#main{min-width:0}
+.card{border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
+.card:hover{box-shadow:var(--shadow-hover)}
+.sectionhead{padding:4px 2px 13px;margin:0 0 9px}
+.sectionhead h1{font-size:25px;letter-spacing:-1px;font-weight:850}
+.composer{padding:19px 20px;gap:14px}
+.composer:focus-within{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.composearea textarea{font-size:16px;min-height:76px;line-height:1.5}
+.composefoot{padding-top:13px}
+.composefoot .btn,.composer .btn{border-radius:999px}
+.post{padding:19px 20px;transition:background .16s}
+.post:hover{background:color-mix(in srgb,var(--accent) 2.5%,var(--panel))}
+.posthead{gap:12px}
+.avatar{width:44px;height:44px;box-shadow:0 0 0 2px var(--panel);font-size:15px}
+.posthead .who b,.who b{font-size:14px;font-weight:800;letter-spacing:-.2px}
+.who small{font-size:12px;margin-top:1px}
+.postbody{font-size:15px;line-height:1.62;margin:13px 0 15px}
+.postmedia{max-height:560px;border-radius:16px;border:1px solid var(--line)}
+.postactions{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+.postactions button{font-size:13px;font-weight:650;padding:7px 10px;border-radius:9px;flex:1;justify-content:center}
+.postactions button:hover{background:var(--panel2)}
+.postactions button.liked{background:#fcecf3;color:#d34b83}
+.rightcard{padding:19px;border-radius:18px}
+.rightcard h3{font-size:16px;font-weight:850;letter-spacing:-.35px;margin-bottom:13px}
+.trend{padding:13px 2px}
+.trend:hover{background:var(--panel2);border-radius:10px;padding-inline:9px}
+.trend b{font-size:14px}
+.empty{padding:56px 24px}
+.field{border-radius:12px;padding:12px 14px}
+.btn{border-radius:999px}
+.btn.primary{box-shadow:0 4px 13px color-mix(in srgb,var(--accent) 20%,transparent)}
+.tabs{gap:25px}
+.tabs button{font-size:14px;padding:15px 3px}
+.tabs button.active{font-weight:800}
+.rowitem{padding:15px 18px}
+.rowitem:hover{background:var(--panel2)}
+.chatlayout{border-radius:18px;overflow:hidden}
+.chatlist{background:var(--panel2)}
+.chatcomposer{background:var(--panel)}
+.modal{border-radius:22px}
+.toast{border-radius:999px;padding:12px 19px}
+.authcard{border-radius:24px;padding:34px}
+.authcard h1{font-size:30px;letter-spacing:-1.2px}
+.kroup-row{border-bottom:1px solid var(--line)}
+.video-tile{border-radius:18px}
+@media(max-width:1120px){
+ .layout{grid-template-columns:205px minmax(0,1fr);gap:20px;padding-inline:20px}
+ .rightbar{display:none}
+ .brand{min-width:190px}
+}
+@media(max-width:700px){
+ .top{height:58px;padding-inline:13px;gap:10px}
+ .brand{font-size:21px;min-width:0;gap:7px}
+ .logo{width:31px;height:31px}
+ .topright{gap:6px}
+ .iconbtn{width:36px;height:36px}
+ .layout{padding:12px 9px 92px;display:block}
+ .sidebar{top:auto;bottom:0;left:0;right:0;max-height:none;overflow:visible;padding:5px 5px calc(5px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line);box-shadow:0 -5px 24px #20162a0b}
+ .nav{display:flex;justify-content:space-around;gap:0}
+ .nav button{min-width:0;min-height:49px;padding:6px 4px;border-radius:12px;font-size:9px;gap:2px}
+ .nav button span{width:auto;height:22px}
+ .nav button span svg{width:20px;height:20px}
+ .sidebar>.btn,.sideprofile{display:none}
+ .card{border-radius:15px;margin-bottom:12px}
+ .composer{padding:14px}
+ .composearea textarea{min-height:58px;font-size:15px}
+ .post{padding:15px 14px}
+ .postbody{font-size:14px}
+ .postactions{gap:3px}
+ .postactions button{font-size:11px;padding:7px 3px}
+ .rightbar{display:none}
+ .sectionhead h1{font-size:22px}
+ .rightcard{padding:14px}
+ .authwrap{min-height:calc(100dvh - 58px);padding:18px}
+ .authcard{padding:25px 21px}
+}
+@media(prefers-reduced-motion:reduce){
+ .top,.card,.post,.btn,.iconbtn,.nav button{transition:none!important}
+}
