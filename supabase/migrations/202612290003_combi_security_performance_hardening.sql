@@ -52,12 +52,12 @@ DECLARE p record; role_sql text; qual_sql text; check_sql text; cmd_sql text;
 BEGIN
  FOR p IN SELECT schemaname,tablename,policyname,permissive,roles,cmd,qual,with_check
   FROM pg_policies WHERE schemaname='public'
-   AND (COALESCE(qual,'') ~* 'auth\\.(uid|role|jwt)\\s*\\('
-     OR COALESCE(with_check,'') ~* 'auth\\.(uid|role|jwt)\\s*\\(')
+   AND (COALESCE(qual,'') ~* 'auth\.(uid|role|jwt)\s*\('
+     OR COALESCE(with_check,'') ~* 'auth\.(uid|role|jwt)\s*\(')
  LOOP
   role_sql:=array_to_string(ARRAY(SELECT CASE WHEN r='public' THEN 'PUBLIC' ELSE quote_ident(r) END FROM unnest(p.roles) r),', ');
-  qual_sql:=CASE WHEN p.qual IS NULL THEN NULL ELSE regexp_replace(p.qual,'auth\\.(uid|role|jwt)\\s*\\(\\s*\\)','(select auth.'||substring(p.qual from 'auth\\.(uid|role|jwt)')||'())','gi') END;
-  check_sql:=CASE WHEN p.with_check IS NULL THEN NULL ELSE regexp_replace(p.with_check,'auth\\.(uid|role|jwt)\\s*\\(\\s*\\)','(select auth.'||substring(p.with_check from 'auth\\.(uid|role|jwt)')||'())','gi') END;
+  qual_sql:=CASE WHEN p.qual IS NULL THEN NULL ELSE regexp_replace(p.qual,'auth\.(uid|role|jwt)\s*\(\s*\)','(select auth.'||substring(p.qual from 'auth\.(uid|role|jwt)')||'())','gi') END;
+  check_sql:=CASE WHEN p.with_check IS NULL THEN NULL ELSE regexp_replace(p.with_check,'auth\.(uid|role|jwt)\s*\(\s*\)','(select auth.'||substring(p.with_check from 'auth\.(uid|role|jwt)')||'())','gi') END;
   EXECUTE format('DROP POLICY %I ON %I.%I',p.policyname,p.schemaname,p.tablename);
   cmd_sql:=format('CREATE POLICY %I ON %I.%I AS %s FOR %s TO %s',p.policyname,p.schemaname,p.tablename,p.permissive,p.cmd,role_sql);
   IF qual_sql IS NOT NULL THEN cmd_sql:=cmd_sql||' USING ('||qual_sql||')'; END IF;
