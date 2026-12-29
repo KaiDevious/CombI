@@ -104,3 +104,5 @@ body{background:var(--bg);letter-spacing:-.01em}
 @media(prefers-reduced-motion:reduce){
  .top,.card,.post,.btn,.iconbtn,.nav button{transition:none!important}
 }
+
+.shop-wallet{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.shop-wallet h2{margin:4px 0}.shop-tabs{display:flex;gap:8px;flex-wrap:wrap}.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.shop-item{display:flex;gap:14px;align-items:center;min-width:0}.shop-preview{width:76px;height:76px;flex:none;border-radius:20px;background:var(--soft);display:grid;place-items:center;font-size:34px}.shop-item-info{min-width:0;flex:1}.shop-item-info p{margin:4px 0}.shop-item-info button{margin-top:10px;width:100%}@media(max-width:600px){.shop-item{align-items:flex-start}.shop-preview{width:62px;height:62px}}
