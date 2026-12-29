@@ -22,7 +22,7 @@ async function getProfile(u){
  })();
  try{await profileLoad}finally{profileLoad=null}
  const {data:role,error:roleError}=await db.from('platform_roles').select('role').eq('user_id',u.id).maybeSingle();
- isOwner=!roleError&&role?.role==='owner';
+ isOwner=!roleError&&role?.role==='owner';window.combiIsOwner=isOwner;
  if(roleError)console.warn('Platform role lookup:',roleError.message);
 }
 function showApp(){if(!user)return;$('#authView').style.display='none';$('#app').style.display='grid';$('#topAuth').style.display='none';$('#topAvatar').style.display='grid';$('#topAvatar').textContent=initials(profile?.display_name);$('#sideAvatar').textContent=initials(profile?.display_name);$('#sideName').textContent=profile?.display_name||'CombI member';$('#sideHandle').textContent='@'+(profile?.username||'member');const requestedKroup=new URLSearchParams(location.search).get('kroup');if(requestedKroup){page='Kroups';db.from('kroups').select('id').eq('slug',requestedKroup).maybeSingle().then(({data,error})=>{if(error||!data){toast('That Kroup could not be found.');kroups();return}kroupDetail(data.id)})}else if(new URLSearchParams(location.search).get('short')){page='Shorts';navigate('Shorts')}else if(new URLSearchParams(location.search).get('post')){page='Home';navigate('Home')}else navigate(page);}
