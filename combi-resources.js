@@ -52,3 +52,4 @@
  link.href='./combi-overhaul.css';
  document.head.appendChild(link);
 })();
+import('./combi-social.js');
