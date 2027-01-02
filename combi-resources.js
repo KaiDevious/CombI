@@ -44,3 +44,11 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('video').forEach(v=>{if(!v.paused)v.pause()})});
  window.addEventListener('pagehide',()=>document.querySelectorAll('video').forEach(v=>{if(v.paused)unload(v)}));
 })();
+
+/* Visual overhaul stylesheet, added last so it overrides earlier styles. */
+(()=>{
+ const link=document.createElement('link');
+ link.rel='stylesheet';
+ link.href='./combi-overhaul.css';
+ document.head.appendChild(link);
+})();

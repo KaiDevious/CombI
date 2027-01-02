@@ -1,0 +1,49 @@
+/* ===== CombI visual overhaul: loaded after combi-ui.css ===== */
+:root{--bg:#f4f3ef;--panel:#fff;--panel2:#eceae4;--text:#15141a;--muted:#66636f;--line:#15141a1c;--accent:#5b3df5;--accent2:#ff5c7a;--soft:#e9e4ff;--shadow:none;--shadow-hover:0 10px 30px #15141a14}
+:root[data-theme=dark]{--bg:#0c0c10;--panel:#16161c;--panel2:#202028;--text:#f4f3f7;--muted:#a2a0ad;--line:#ffffff17;--accent:#8f7aff;--accent2:#ff6f8a;--soft:#27213f;--shadow-hover:0 12px 34px #0008}
+
+body{background:var(--bg);font-family:"Segoe UI Variable",Inter,system-ui,-apple-system,sans-serif}
+body::before{display:none}
+.top{background:var(--panel);backdrop-filter:none;box-shadow:none;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:-1.8px}
+.logo{animation:none;filter:none}
+.search{background:var(--panel2);border:2px solid transparent;border-radius:999px}
+.search:focus-within{border-color:var(--accent);box-shadow:none;background:var(--panel)}
+
+.card,.authcard,.modal{background:var(--panel);backdrop-filter:none;border:1px solid var(--line);border-radius:24px;box-shadow:none}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:var(--shadow-hover)}
+.sectionhead h1{font-size:clamp(26px,3vw,36px);font-weight:900;letter-spacing:-1.6px}
+.sectionhead h1::after{content:"";display:block;width:34px;height:5px;margin-top:5px;border-radius:9px;background:var(--accent2)}
+
+.nav button{border-radius:999px;color:var(--text);font-weight:700}
+.nav button:hover{background:var(--panel2);color:var(--text)}
+.nav button.active{background:var(--text);color:var(--bg);box-shadow:none}
+
+.btn,.iconbtn,.followbtn{border-radius:999px}
+.btn.primary{background:var(--accent);border-color:transparent;color:#fff;box-shadow:none}
+:root[data-theme=dark] .btn.primary{color:#0c0c10}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 35%,transparent)}
+.field{border-radius:16px;background:var(--panel2);border-color:transparent}
+
+.avatar{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:none;border-radius:38%}
+.post:hover{background:var(--panel)}
+.postbody{font-size:16px;line-height:1.6}
+.postmedia{border-radius:20px}
+.postactions{border-top:0;gap:8px}
+.postactions button{background:var(--panel2);border-radius:999px;padding:7px 12px}
+.postactions button.liked{background:color-mix(in srgb,var(--accent2) 18%,transparent);color:var(--accent2)}
+.tabs button.active{color:var(--text);border-bottom:4px solid var(--accent2)}
+
+.bubble{border-radius:20px 20px 20px 6px;border:0}
+.bubble.mine{background:var(--accent);border-radius:20px 20px 6px 20px}
+:root[data-theme=dark] .bubble.mine{color:#0c0c10}
+.video-tile,.short-card{border-radius:26px}
+.authwrap{background:none}
+.authcard h1{font-size:34px;font-weight:900}
+
+@media(max-width:700px){
+ .card{border-radius:20px}
+ .nav button{border-radius:16px}
+ .postbody{font-size:15px}
+ .postactions button{padding:7px 6px}
+}
